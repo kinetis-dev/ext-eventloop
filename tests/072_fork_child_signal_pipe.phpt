@@ -14,8 +14,9 @@ if (!is_dir('/dev/fd')) die('skip /dev/fd required');
 
 use Kinetis\EventLoop;
 
-// Inodes of the FIFOs (pipes) the process has open above stdio: here, only
-// the extension's signal pipe.
+// Inodes of the FIFOs (pipes) the process has open above stdio: the
+// extension's signal pipe, and any pipe the process inherited (a CI runner can
+// leak one), which is filtered out with the set taken before the loop runs.
 function fifo_inodes(): array {
     $inodes = [];
     foreach (scandir('/dev/fd') as $fd) {
@@ -38,6 +39,8 @@ function fifo_inodes(): array {
     return array_values(array_unique($inodes));
 }
 
+$inherited = fifo_inodes();
+
 // Watchers are activated in the next tick: run one, so that the signal pipe exists.
 $usr2 = EventLoop::onSignal(SIGUSR2, function (): void {});
 EventLoop::unreference($usr2);
@@ -45,7 +48,8 @@ EventLoop::delay(0, function (): void {});
 EventLoop::run();
 $parent = getmypid();
 $parentPipes = fifo_inodes();
-echo "parent has a signal pipe: ", var_export($parentPipes !== [], true), "\n";
+$parentSignalPipe = array_diff($parentPipes, $inherited);
+echo "parent has a signal pipe: ", var_export($parentSignalPipe !== [], true), "\n";
 
 function wait_for_usr1(): void {
     EventLoop::onSignal(SIGUSR1, function (string $id): void {
@@ -61,8 +65,8 @@ function wait_for_usr1(): void {
 $pid = pcntl_fork();
 if ($pid === 0) {
     $childPipes = fifo_inodes();
-    echo "child has a signal pipe: ", var_export($childPipes !== [], true), "\n";
-    echo "child shares the parent's pipe: ", var_export(array_intersect($parentPipes, $childPipes) !== [], true), "\n";
+    echo "child has a signal pipe: ", var_export(array_diff($childPipes, $inherited) !== [], true), "\n";
+    echo "child shares the parent's pipe: ", var_export(array_intersect($parentSignalPipe, $childPipes) !== [], true), "\n";
 
     // Signals work in the child, with its own pipe.
     wait_for_usr1();
