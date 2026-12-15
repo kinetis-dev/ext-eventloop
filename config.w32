@@ -1,0 +1,15 @@
+// config.w32 for extension kinetis_eventloop
+ARG_ENABLE("kinetis_eventloop", "Kinetis event loop support", "no");
+
+if (PHP_KINETIS_EVENTLOOP != "no") {
+	if (PHP_VERSION < 8 || (PHP_VERSION == 8 && PHP_MINOR_VERSION < 4)) {
+		ERROR("ext-kinetis_eventloop requires PHP 8.4 or newer.");
+	}
+
+	// Windows has none of epoll, kqueue and poll() as config.m4 probes them:
+	// select is the only native backend, and no EVENTLOOP_HAVE_* macro is defined.
+	EXTENSION("kinetis_eventloop",
+		"kinetis_eventloop.c eventloop_driver.c eventloop_suspension.c eventloop_timer.c eventloop_native.c eventloop_stream_select.c eventloop_tracing.c backend_select.c",
+		PHP_KINETIS_EVENTLOOP_SHARED, "/DZEND_ENABLE_STATIC_TSRMLS_CACHE=1");
+	AC_DEFINE("HAVE_KINETIS_EVENTLOOP", 1, "Kinetis event loop support");
+}

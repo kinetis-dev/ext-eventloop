@@ -1,0 +1,329 @@
+name: CI
+
+# One workflow tests every pull request and every push to main, and releases
+# from main when the version was bumped:
+#
+#   version  .github/scripts/release-version.sh: PHP_KINETIS_EVENTLOOP_VERSION
+#            in php_kinetis_eventloop.h against the highest v* tag. Higher and
+#            not -dev: release=true. Lower: the run fails.
+#   linux    24 binaries (PHP 8.4/8.5/8.6, NTS/ZTS, glibc/musl, x86_64/arm64)
+#   macos     6 binaries (PHP 8.4/8.5/8.6, NTS/ZTS, arm64)
+#            each built once, .phpt-tested and packaged
+#            (.github/scripts/build-linux-binary.sh, scripts/macos-test.sh,
+#            .github/scripts/package-binary.sh); uploaded when release=true
+#   debug    compose services test-debug and revolt-suite-debug
+#   docker   compose services revolt-suite*, test-poll/-select, amp,
+#            byte-stream, api-diff, pie
+#   publish  push to main with release=true, after every job passed: tags
+#            v{version} on the pushed commit and creates the GitHub release
+#            with the 30 zips and SHA256SUMS
+#
+# compose.yaml picks the PHP from KINETIS_EVENTLOOP_PHP_IMAGE / KINETIS_EVENTLOOP_IMAGE_TAG.
+# Asset names: php_kinetis_eventloop-v{version}_php{X.Y}-{arch}-{os}-{libc}[-zts].zip.
+# Platforms without a binary, and debug PHPs, fall back to a source build
+# (composer.json, "download-url-method").
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A new push to a pull request cancels its previous run. Pushes to main each
+# get their own group (the commit), so a pending run on main is never
+# replaced by a newer one; publishing is serialized by the publish job.
+concurrency:
+  group: ci-${{ github.event.pull_request.number && format('pr-{0}', github.event.pull_request.number) || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  version:
+    name: version
+    runs-on: ubuntu-latest
+    outputs:
+      release: ${{ steps.version.outputs.release }}
+      version: ${{ steps.version.outputs.version }}
+      tag: ${{ steps.version.outputs.tag }}
+      prerelease: ${{ steps.version.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # all tags
+
+      - name: Compare the header version with the highest tag
+        id: version
+        run: sh .github/scripts/release-version.sh
+
+  # glibc binaries come from the Debian bookworm images (glibc 2.36: built on
+  # glibc >= 2.38, strtol() binds to __isoc23_strtol@GLIBC_2.38, which Debian
+  # 12, Ubuntu 22.04 and RHEL 9 lack), musl binaries from the Alpine images.
+  # The build runs through docker run because JavaScript actions cannot run in
+  # Alpine job containers on arm64.
+  linux:
+    name: linux / ${{ matrix.arch }} ${{ matrix.libc }} / PHP ${{ matrix.php }} ${{ matrix.ts }}
+    needs: version
+    runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.4', '8.5', '8.6']
+        ts: [nts, zts]
+        libc: [glibc, musl]
+        arch: [x86_64, arm64]
+    env:
+      PHP: ${{ matrix.php }}
+      TS: ${{ matrix.ts }}
+      LIBC: ${{ matrix.libc }}
+      ARCH: ${{ matrix.arch }}
+      TAG: ${{ needs.version.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Build, test and package
+        run: |
+          # php:8.6-cli is ZTS; the NTS images of 8.6 and later are "nts".
+          case "$TS-$PHP" in
+            zts-*) variant=zts ;;
+            nts-8.4 | nts-8.5) variant=cli ;;
+            *) variant=nts ;;
+          esac
+          if [ "$LIBC" = musl ]; then distro=alpine; else distro=bookworm; fi
+          mkdir -p dist
+          docker run --rm -v "$PWD":/src:ro -v "$PWD/dist":/dist "php:$PHP-$variant-$distro" \
+            sh /src/.github/scripts/build-linux-binary.sh "$TAG" /dist
+
+      - name: Check the asset name
+        run: |
+          zts=""
+          if [ "$TS" = zts ]; then zts=-zts; fi
+          asset="php_kinetis_eventloop-${TAG}_php${PHP}-${ARCH}-linux-${LIBC}${zts}.zip"
+          ls -l dist
+          [ "$(ls dist)" = "$asset" ] || { echo "expected only dist/$asset" >&2; exit 1; }
+
+      - uses: actions/upload-artifact@v4
+        if: needs.version.outputs.release == 'true'
+        with:
+          name: binary-linux-${{ matrix.arch }}-${{ matrix.libc }}-${{ matrix.php }}-${{ matrix.ts }}
+          path: dist/*.zip
+          if-no-files-found: error
+
+  # macos-latest is arm64; the tests run on the kqueue backend.
+  macos:
+    name: macos / arm64 / PHP ${{ matrix.php }} ${{ matrix.ts }}
+    needs: version
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.4', '8.5', '8.6']
+        ts: [nts, zts]
+    env:
+      PHP: ${{ matrix.php }}
+      TS: ${{ matrix.ts }}
+      TAG: ${{ needs.version.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pcntl, posix, sockets
+          tools: none
+        env:
+          phpts: ${{ matrix.ts }}
+
+      - name: Check PHP version and thread safety
+        run: |
+          php -v
+          php -r 'exit(PHP_MAJOR_VERSION . "." . PHP_MINOR_VERSION === getenv("PHP") && (PHP_ZTS ? "zts" : "nts") === getenv("TS") ? 0 : 1);'
+
+      - name: Build and run the .phpt tests
+        run: sh scripts/macos-test.sh "$(php-config --prefix)" phpt
+        env:
+          WORK: ${{ runner.temp }}/kinetis-eventloop
+
+      - name: Package
+        env:
+          WORK: ${{ runner.temp }}/kinetis-eventloop
+        run: |
+          set -- "$WORK"/build-*/modules/kinetis_eventloop.so
+          [ "$#" -eq 1 ] && [ -f "$1" ] || { echo "expected one build in $WORK, found: $*" >&2; exit 1; }
+          sh .github/scripts/package-binary.sh "$1" "$TAG" dist
+
+      - name: Check the asset name
+        run: |
+          zts=""
+          if [ "$TS" = zts ]; then zts=-zts; fi
+          asset="php_kinetis_eventloop-${TAG}_php${PHP}-arm64-darwin-bsdlibc${zts}.zip"
+          ls -l dist
+          [ "$(ls dist)" = "$asset" ] || { echo "expected only dist/$asset" >&2; exit 1; }
+
+      - uses: actions/upload-artifact@v4
+        if: needs.version.outputs.release == 'true'
+        with:
+          name: binary-macos-arm64-${{ matrix.php }}-${{ matrix.ts }}
+          path: dist/*.zip
+          if-no-files-found: error
+
+  # setup-php's "debug" option only adds symbols to a release build. These
+  # images are PHP rebuilt with --enable-debug (docker/build-debug-php.sh),
+  # which fails a test on leaked memory or a failed engine assertion.
+  debug:
+    name: debug / PHP ${{ matrix.php }}
+    needs: version
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { php: '8.4', image: 'php:8.4-cli' }
+          - { php: '8.5', image: 'php:8.5-cli' }
+          - { php: '8.6', image: 'php:8.6-nts' }
+    env:
+      KINETIS_EVENTLOOP_PHP_IMAGE: ${{ matrix.image }}
+      KINETIS_EVENTLOOP_IMAGE_TAG: ${{ matrix.php }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Build the debug PHP image
+        run: docker compose build test-debug
+
+      - name: phpt tests
+        run: docker compose run --rm -T test-debug
+
+      - name: revolt/event-loop suite
+        if: ${{ !cancelled() }}
+        run: docker compose run --rm -T revolt-suite-debug
+
+  # Official images. php:8.6-cli is ZTS, so 8.6 runs from php:8.6-nts and
+  # php:8.6-zts (see docker/Dockerfile).
+  docker:
+    name: docker / ${{ matrix.image }}
+    needs: version
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { tag: '8.4', image: 'php:8.4-cli' }
+          - { tag: '8.5', image: 'php:8.5-cli' }
+          - { tag: '8.6', image: 'php:8.6-nts' }
+          - { tag: '8.6-zts', image: 'php:8.6-zts' }
+    env:
+      KINETIS_EVENTLOOP_PHP_IMAGE: ${{ matrix.image }}
+      KINETIS_EVENTLOOP_IMAGE_TAG: ${{ matrix.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Build the base image
+        id: image
+        run: docker compose build revolt-suite
+
+      # Each check is its own step and runs even if an earlier one failed.
+      - name: revolt/event-loop suite
+        if: ${{ !cancelled() && steps.image.outcome == 'success' }}
+        run: docker compose run --rm -T revolt-suite
+
+      - name: revolt/event-loop driver tests, poll backend
+        if: ${{ !cancelled() && steps.image.outcome == 'success' }}
+        run: docker compose run --rm -T revolt-suite-poll
+
+      - name: revolt/event-loop driver tests, select backend
+        if: ${{ !cancelled() && steps.image.outcome == 'success' }}
+        run: docker compose run --rm -T revolt-suite-select
+
+      - name: phpt tests, poll backend
+        if: ${{ !cancelled() && steps.image.outcome == 'success' }}
+        run: docker compose run --rm -T test-poll
+
+      - name: phpt tests, select backend
+        if: ${{ !cancelled() && steps.image.outcome == 'success' }}
+        run: docker compose run --rm -T test-select
+
+      - name: amphp/amp suite
+        if: ${{ !cancelled() && steps.image.outcome == 'success' }}
+        run: docker compose run --rm -T amp
+
+      - name: amphp/byte-stream suite
+        if: ${{ !cancelled() && steps.image.outcome == 'success' }}
+        run: docker compose run --rm -T byte-stream
+
+      - name: Public API diff
+        if: ${{ !cancelled() && steps.image.outcome == 'success' }}
+        run: docker compose run --rm -T api-diff
+
+      - name: PIE install
+        if: ${{ !cancelled() && steps.image.outcome == 'success' }}
+        run: docker compose run --rm -T pie
+
+  # Runs only for a push to main that bumped the version, once every job
+  # above passed (the implicit success() of "if"). Nothing is rebuilt: the
+  # binaries are the ones the linux and macos jobs tested.
+  publish:
+    name: publish v${{ needs.version.outputs.version }}
+    needs: [version, linux, macos, debug, docker]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.version.outputs.release == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: publish
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ needs.version.outputs.tag }}
+      PRERELEASE: ${{ needs.version.outputs.prerelease }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: binary-*
+          path: dist
+          merge-multiple: true
+
+      - name: Checksums
+        working-directory: dist
+        run: |
+          # 24 Linux + 6 macOS binaries, the two matrices above.
+          count=$(find . -name '*.zip' | wc -l)
+          [ "$count" -eq 30 ] || { echo "expected 30 binaries, got $count" >&2; ls -l; exit 1; }
+          sha256sum -- *.zip > SHA256SUMS
+          cat SHA256SUMS
+
+      # Last, once everything is ready. A re-run after a failed release step
+      # finds the tag on the same commit and goes on; a tag on another commit,
+      # or an existing release, stops it.
+      - name: Tag the pushed commit
+        run: |
+          if sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq .object.sha 2>/dev/null); then
+            if [ "$sha" != "$GITHUB_SHA" ]; then
+              echo "::error::tag $TAG already exists on $sha, not on $GITHUB_SHA: bump the version" >&2
+              exit 1
+            fi
+            echo "tag $TAG already points to $GITHUB_SHA (re-run)"
+          else
+            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA" >/dev/null
+            echo "created tag $TAG on $GITHUB_SHA"
+          fi
+
+      # Notes are generated from the pull requests merged since the previous tag.
+      - name: Create the release
+        run: |
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "::error::release $TAG already exists" >&2
+            exit 1
+          fi
+          set -- --repo "$GITHUB_REPOSITORY" --verify-tag --title "$TAG" --generate-notes
+          if [ "$PRERELEASE" = true ]; then set -- "$@" --prerelease; fi
+          gh release create "$TAG" dist/*.zip dist/SHA256SUMS "$@"

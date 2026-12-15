@@ -1,0 +1,43 @@
+{
+    "name": "kinetis/ext-eventloop",
+    "type": "php-ext",
+    "license": "MIT",
+    "description": "Kinetis event loop: a native PHP event loop (Kinetis\\EventLoop) implemented in C with epoll/kqueue/poll/select I/O.",
+    "keywords": [
+        "async",
+        "event-loop",
+        "kinetis",
+        "fiber",
+        "non-blocking",
+        "extension"
+    ],
+    "homepage": "https://kinetis.dev/",
+    "authors": [
+        {
+            "name": "Alon Noy"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/kinetis-dev/ext-eventloop/issues",
+        "source": "https://github.com/kinetis-dev/ext-eventloop"
+    },
+    "require": {
+        "php": ">=8.4"
+    },
+    "php-ext": {
+        "extension-name": "kinetis_eventloop",
+        "priority": 80,
+        "support-zts": true,
+        "support-nts": true,
+        "download-url-method": [
+            "pre-packaged-binary",
+            "composer-default"
+        ],
+        "configure-options": [
+            {
+                "name": "enable-kinetis_eventloop",
+                "description": "Enable the Kinetis event loop"
+            }
+        ]
+    }
+}

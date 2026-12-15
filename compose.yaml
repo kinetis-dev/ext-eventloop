@@ -1,0 +1,178 @@
+# Docker Compose shortcuts for building and verifying the extension.
+#
+#   docker compose run --rm test           # .phpt suite (PHP 8.5)
+#   docker compose run --rm test-8.4       # .phpt suite (PHP 8.4, the minimum)
+#   docker compose run --rm test-zts       # .phpt suite (PHP 8.5 ZTS)
+#   docker compose run --rm test-debug     # .phpt suite (PHP 8.5 debug build: leaks, assertions)
+#   docker compose run --rm test-8.6       # .phpt suite (PHP 8.6 NTS; also test-8.6-zts, test-8.6-debug)
+#   docker compose run --rm test-poll      # .phpt suite, native backend forced to poll
+#   docker compose run --rm test-select    # .phpt suite, native backend forced to select
+#   docker compose run --rm revolt-suite   # revolt/event-loop's PHPUnit suite
+#   docker compose run --rm revolt-suite-debug    # same, PHP 8.5 debug build
+#   docker compose run --rm revolt-suite-poll     # driver tests, native backend forced to poll
+#   docker compose run --rm revolt-suite-select   # driver tests, native backend forced to select
+#   docker compose run --rm amp            # amphp/amp's suite, revolt/event-loop replaced
+#   docker compose run --rm byte-stream    # amphp/byte-stream's suite, revolt/event-loop replaced
+#   docker compose run --rm api-diff       # reflection diff against revolt/event-loop
+#   docker compose run --rm pie            # install with PIE from this checkout
+#
+# Every service mounts the checkout read-only at /src and builds in /tmp.
+#
+# The services without a version in their name (test, test-debug, test-poll,
+# test-select, revolt-suite*, amp, byte-stream, api-diff, pie) use PHP 8.5 by
+# default. CI selects another PHP with two variables, e.g. PHP 8.6 NTS:
+#
+#   KINETIS_EVENTLOOP_PHP_IMAGE=php:8.6-nts KINETIS_EVENTLOOP_IMAGE_TAG=8.6 docker compose run --rm amp
+#
+# KINETIS_EVENTLOOP_PHP_IMAGE is the official image to start from, KINETIS_EVENTLOOP_IMAGE_TAG the
+# tag of the kinetis-eventloop-base image built from it ("-debug" is appended for the
+# debug services).
+
+name: kinetis-eventloop
+
+x-php85: &php85
+  image: kinetis-eventloop-base:${KINETIS_EVENTLOOP_IMAGE_TAG:-8.5}
+  build:
+    context: .
+    dockerfile: docker/Dockerfile
+    target: base
+    args:
+      PHP_IMAGE: ${KINETIS_EVENTLOOP_PHP_IMAGE:-php:8.5-cli}
+  volumes:
+    - .:/src:ro
+    - composer-cache:/root/.cache/composer
+
+x-php85-debug: &php85-debug
+  image: kinetis-eventloop-base:${KINETIS_EVENTLOOP_IMAGE_TAG:-8.5}-debug
+  build:
+    context: .
+    dockerfile: docker/Dockerfile
+    target: debug
+    args:
+      PHP_IMAGE: ${KINETIS_EVENTLOOP_PHP_IMAGE:-php:8.5-cli}
+  volumes:
+    - .:/src:ro
+    - composer-cache:/root/.cache/composer
+
+services:
+  test:
+    <<: *php85
+    command: sh /src/docker/test.sh
+
+  test-8.4:
+    <<: *php85
+    image: kinetis-eventloop-base:8.4
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: base
+      args:
+        PHP_IMAGE: php:8.4-cli
+    command: sh /src/docker/test.sh
+
+  test-zts:
+    <<: *php85
+    image: kinetis-eventloop-base:8.5-zts
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: base
+      args:
+        PHP_IMAGE: php:8.5-zts
+    command: sh /src/docker/test.sh
+
+  test-debug:
+    <<: *php85-debug
+    command: sh /src/docker/test.sh
+
+  # PHP 8.6: the official php:8.6-cli image is ZTS (docker-library/php#1686),
+  # so the NTS images start from php:8.6-nts.
+  test-8.6:
+    <<: *php85
+    image: kinetis-eventloop-base:8.6
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: base
+      args:
+        PHP_IMAGE: php:8.6-nts
+    command: sh /src/docker/test.sh
+
+  test-8.6-zts:
+    <<: *php85
+    image: kinetis-eventloop-base:8.6-zts
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: base
+      args:
+        PHP_IMAGE: php:8.6-zts
+    command: sh /src/docker/test.sh
+
+  test-8.6-debug:
+    <<: *php85-debug
+    image: kinetis-eventloop-base:8.6-debug
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: debug
+      args:
+        PHP_IMAGE: php:8.6-nts
+    command: sh /src/docker/test.sh
+
+  test-poll:
+    <<: *php85
+    environment:
+      KINETIS_EVENTLOOP_NATIVE_BACKEND: poll
+    command: sh /src/docker/test.sh
+
+  test-select:
+    <<: *php85
+    environment:
+      KINETIS_EVENTLOOP_NATIVE_BACKEND: select
+    command: sh /src/docker/test.sh
+
+  # The revolt-suite* services pass when the only failures are the known
+  # ones docker/revolt-suite-check.php lists: revolt/event-loop's
+  # testLoopException expects a callback name under Revolt\EventLoop, the
+  # extension's message names Kinetis\EventLoop\Internal\CallbackFiber::invokeWrapped
+  # (tests/077_uncaught_callback_message.phpt pins it). Any other failure,
+  # or a known test that passes, fails them.
+  revolt-suite:
+    <<: *php85
+    command: sh /src/docker/revolt-suite.sh
+
+  revolt-suite-debug:
+    <<: *php85-debug
+    command: sh /src/docker/revolt-suite.sh
+
+  revolt-suite-poll:
+    <<: *php85
+    environment:
+      KINETIS_EVENTLOOP_NATIVE_BACKEND: poll
+    command: ["sh", "/src/docker/revolt-suite.sh", "--filter", "NativeDriverTest|EventLoopTest|FiberLocalTest"]
+
+  revolt-suite-select:
+    <<: *php85
+    environment:
+      KINETIS_EVENTLOOP_NATIVE_BACKEND: select
+    command: ["sh", "/src/docker/revolt-suite.sh", "--filter", "NativeDriverTest|EventLoopTest|FiberLocalTest"]
+
+  amp:
+    <<: *php85
+    command: sh /src/docker/amphp-suite.sh amp
+
+  byte-stream:
+    <<: *php85
+    command: sh /src/docker/amphp-suite.sh byte-stream
+
+  api-diff:
+    <<: *php85
+    command: sh /src/docker/api-diff.sh
+
+  pie:
+    <<: *php85
+    command: sh /src/docker/pie-install.sh
+
+volumes:
+  composer-cache:

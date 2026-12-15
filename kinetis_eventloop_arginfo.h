@@ -1,0 +1,990 @@
+/* This is a generated file, edit the .stub.php file instead.
+ * Stub hash: 3ac87ea3d1d4be23145cbe1fe690f5b4b6ab9714 */
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Kinetis_EventLoop_setDriver, 0, 1, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, driver, Kinetis\\EventLoop\\Driver, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Kinetis_EventLoop_queue, 0, 1, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, closure, Closure, 0)
+	ZEND_ARG_VARIADIC_TYPE_INFO(0, args, IS_MIXED, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Kinetis_EventLoop_defer, 0, 1, IS_STRING, 0)
+	ZEND_ARG_OBJ_INFO(0, closure, Closure, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Kinetis_EventLoop_delay, 0, 2, IS_STRING, 0)
+	ZEND_ARG_TYPE_INFO(0, delay, IS_DOUBLE, 0)
+	ZEND_ARG_OBJ_INFO(0, closure, Closure, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Kinetis_EventLoop_repeat, 0, 2, IS_STRING, 0)
+	ZEND_ARG_TYPE_INFO(0, interval, IS_DOUBLE, 0)
+	ZEND_ARG_OBJ_INFO(0, closure, Closure, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Kinetis_EventLoop_onReadable, 0, 2, IS_STRING, 0)
+	ZEND_ARG_TYPE_INFO(0, stream, IS_MIXED, 0)
+	ZEND_ARG_OBJ_INFO(0, closure, Closure, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_Kinetis_EventLoop_onWritable arginfo_class_Kinetis_EventLoop_onReadable
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Kinetis_EventLoop_onSignal, 0, 2, IS_STRING, 0)
+	ZEND_ARG_TYPE_INFO(0, signal, IS_LONG, 0)
+	ZEND_ARG_OBJ_INFO(0, closure, Closure, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Kinetis_EventLoop_enable, 0, 1, IS_STRING, 0)
+	ZEND_ARG_TYPE_INFO(0, callbackId, IS_STRING, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_Kinetis_EventLoop_disable arginfo_class_Kinetis_EventLoop_enable
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Kinetis_EventLoop_cancel, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, callbackId, IS_STRING, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_Kinetis_EventLoop_reference arginfo_class_Kinetis_EventLoop_enable
+
+#define arginfo_class_Kinetis_EventLoop_unreference arginfo_class_Kinetis_EventLoop_enable
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Kinetis_EventLoop_setErrorHandler, 0, 1, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, errorHandler, Closure, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_Kinetis_EventLoop_getErrorHandler, 0, 0, Closure, 1)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Kinetis_EventLoop_getIdentifiers, 0, 0, IS_ARRAY, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_Kinetis_EventLoop_getType, 0, 1, Kinetis\\EventLoop\\CallbackType, 0)
+	ZEND_ARG_TYPE_INFO(0, callbackId, IS_STRING, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Kinetis_EventLoop_isEnabled, 0, 1, _IS_BOOL, 0)
+	ZEND_ARG_TYPE_INFO(0, callbackId, IS_STRING, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_Kinetis_EventLoop_isReferenced arginfo_class_Kinetis_EventLoop_isEnabled
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_Kinetis_EventLoop_getDriver, 0, 0, Kinetis\\EventLoop\\Driver, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_Kinetis_EventLoop_getSuspension, 0, 0, Kinetis\\EventLoop\\Suspension, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Kinetis_EventLoop_run, 0, 0, IS_VOID, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_INFO_EX(arginfo_class_Kinetis_EventLoop___construct, 0, 0, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_Kinetis_EventLoop_Driver_run arginfo_class_Kinetis_EventLoop_run
+
+#define arginfo_class_Kinetis_EventLoop_Driver_stop arginfo_class_Kinetis_EventLoop_run
+
+#define arginfo_class_Kinetis_EventLoop_Driver_getSuspension arginfo_class_Kinetis_EventLoop_getSuspension
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Kinetis_EventLoop_Driver_isRunning, 0, 0, _IS_BOOL, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_Kinetis_EventLoop_Driver_queue arginfo_class_Kinetis_EventLoop_queue
+
+#define arginfo_class_Kinetis_EventLoop_Driver_defer arginfo_class_Kinetis_EventLoop_defer
+
+#define arginfo_class_Kinetis_EventLoop_Driver_delay arginfo_class_Kinetis_EventLoop_delay
+
+#define arginfo_class_Kinetis_EventLoop_Driver_repeat arginfo_class_Kinetis_EventLoop_repeat
+
+#define arginfo_class_Kinetis_EventLoop_Driver_onReadable arginfo_class_Kinetis_EventLoop_onReadable
+
+#define arginfo_class_Kinetis_EventLoop_Driver_onWritable arginfo_class_Kinetis_EventLoop_onReadable
+
+#define arginfo_class_Kinetis_EventLoop_Driver_onSignal arginfo_class_Kinetis_EventLoop_onSignal
+
+#define arginfo_class_Kinetis_EventLoop_Driver_enable arginfo_class_Kinetis_EventLoop_enable
+
+#define arginfo_class_Kinetis_EventLoop_Driver_cancel arginfo_class_Kinetis_EventLoop_cancel
+
+#define arginfo_class_Kinetis_EventLoop_Driver_disable arginfo_class_Kinetis_EventLoop_enable
+
+#define arginfo_class_Kinetis_EventLoop_Driver_reference arginfo_class_Kinetis_EventLoop_enable
+
+#define arginfo_class_Kinetis_EventLoop_Driver_unreference arginfo_class_Kinetis_EventLoop_enable
+
+#define arginfo_class_Kinetis_EventLoop_Driver_setErrorHandler arginfo_class_Kinetis_EventLoop_setErrorHandler
+
+#define arginfo_class_Kinetis_EventLoop_Driver_getErrorHandler arginfo_class_Kinetis_EventLoop_getErrorHandler
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Kinetis_EventLoop_Driver_getHandle, 0, 0, IS_MIXED, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_Kinetis_EventLoop_Driver_getIdentifiers arginfo_class_Kinetis_EventLoop_getIdentifiers
+
+#define arginfo_class_Kinetis_EventLoop_Driver_getType arginfo_class_Kinetis_EventLoop_getType
+
+#define arginfo_class_Kinetis_EventLoop_Driver_isEnabled arginfo_class_Kinetis_EventLoop_isEnabled
+
+#define arginfo_class_Kinetis_EventLoop_Driver_isReferenced arginfo_class_Kinetis_EventLoop_isEnabled
+
+#define arginfo_class_Kinetis_EventLoop_Driver___debugInfo arginfo_class_Kinetis_EventLoop_getIdentifiers
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Kinetis_EventLoop_Suspension_resume, 0, 0, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO_WITH_DEFAULT_VALUE(0, value, IS_MIXED, 0, "null")
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_Kinetis_EventLoop_Suspension_suspend arginfo_class_Kinetis_EventLoop_Driver_getHandle
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Kinetis_EventLoop_Suspension_throw, 0, 1, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, throwable, Throwable, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_Kinetis_EventLoop_InvalidCallbackError_nonNullReturn, 0, 2, Kinetis\\EventLoop\\InvalidCallbackError, 0)
+	ZEND_ARG_TYPE_INFO(0, callbackId, IS_STRING, 0)
+	ZEND_ARG_OBJ_INFO(0, closure, Closure, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_Kinetis_EventLoop_InvalidCallbackError_invalidIdentifier, 0, 1, Kinetis\\EventLoop\\InvalidCallbackError, 0)
+	ZEND_ARG_TYPE_INFO(0, callbackId, IS_STRING, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_INFO_EX(arginfo_class_Kinetis_EventLoop_InvalidCallbackError___construct, 0, 0, 3)
+	ZEND_ARG_TYPE_INFO(0, callbackId, IS_STRING, 0)
+	ZEND_ARG_TYPE_INFO(0, code, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, message, IS_STRING, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Kinetis_EventLoop_InvalidCallbackError_getCallbackId, 0, 0, IS_STRING, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Kinetis_EventLoop_InvalidCallbackError_addInfo, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, key, IS_STRING, 0)
+	ZEND_ARG_TYPE_INFO(0, message, IS_STRING, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_OBJ_INFO_EX(arginfo_class_Kinetis_EventLoop_UncaughtThrowable_throwingCallback, 0, 2, Kinetis\\EventLoop\\\125ncaughtThrowable, 0)
+	ZEND_ARG_OBJ_INFO(0, closure, Closure, 0)
+	ZEND_ARG_OBJ_INFO(0, previous, Throwable, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_Kinetis_EventLoop_UncaughtThrowable_throwingErrorHandler arginfo_class_Kinetis_EventLoop_UncaughtThrowable_throwingCallback
+
+ZEND_BEGIN_ARG_INFO_EX(arginfo_class_Kinetis_EventLoop_UncaughtThrowable___construct, 0, 0, 3)
+	ZEND_ARG_TYPE_INFO(0, message, IS_STRING, 0)
+	ZEND_ARG_OBJ_INFO(0, closure, Closure, 0)
+	ZEND_ARG_OBJ_INFO(0, previous, Throwable, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_Kinetis_EventLoop_FiberLocal_clear arginfo_class_Kinetis_EventLoop_run
+
+ZEND_BEGIN_ARG_INFO_EX(arginfo_class_Kinetis_EventLoop_FiberLocal___construct, 0, 0, 1)
+	ZEND_ARG_OBJ_INFO(0, initializer, Closure, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Kinetis_EventLoop_FiberLocal_set, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, value, IS_MIXED, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_Kinetis_EventLoop_FiberLocal_unset arginfo_class_Kinetis_EventLoop_run
+
+#define arginfo_class_Kinetis_EventLoop_FiberLocal_get arginfo_class_Kinetis_EventLoop_Driver_getHandle
+
+#define arginfo_class_Kinetis_EventLoop_DriverFactory_create arginfo_class_Kinetis_EventLoop_getDriver
+
+#define arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver___construct arginfo_class_Kinetis_EventLoop___construct
+
+#define arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_run arginfo_class_Kinetis_EventLoop_run
+
+#define arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_stop arginfo_class_Kinetis_EventLoop_run
+
+#define arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_isRunning arginfo_class_Kinetis_EventLoop_Driver_isRunning
+
+#define arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_queue arginfo_class_Kinetis_EventLoop_queue
+
+#define arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_defer arginfo_class_Kinetis_EventLoop_defer
+
+#define arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_delay arginfo_class_Kinetis_EventLoop_delay
+
+#define arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_repeat arginfo_class_Kinetis_EventLoop_repeat
+
+#define arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_onReadable arginfo_class_Kinetis_EventLoop_onReadable
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_onWritable, 0, 2, IS_STRING, 0)
+	ZEND_ARG_INFO(0, stream)
+	ZEND_ARG_OBJ_INFO(0, closure, Closure, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_onSignal arginfo_class_Kinetis_EventLoop_onSignal
+
+#define arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_enable arginfo_class_Kinetis_EventLoop_enable
+
+#define arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_cancel arginfo_class_Kinetis_EventLoop_cancel
+
+#define arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_disable arginfo_class_Kinetis_EventLoop_enable
+
+#define arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_reference arginfo_class_Kinetis_EventLoop_enable
+
+#define arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_unreference arginfo_class_Kinetis_EventLoop_enable
+
+#define arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_getSuspension arginfo_class_Kinetis_EventLoop_getSuspension
+
+#define arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_setErrorHandler arginfo_class_Kinetis_EventLoop_setErrorHandler
+
+#define arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_getErrorHandler arginfo_class_Kinetis_EventLoop_getErrorHandler
+
+#define arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver___debugInfo arginfo_class_Kinetis_EventLoop_getIdentifiers
+
+#define arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_getIdentifiers arginfo_class_Kinetis_EventLoop_getIdentifiers
+
+#define arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_getType arginfo_class_Kinetis_EventLoop_getType
+
+#define arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_isEnabled arginfo_class_Kinetis_EventLoop_isEnabled
+
+#define arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_isReferenced arginfo_class_Kinetis_EventLoop_isEnabled
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver___serialize, 0, 0, IS_NEVER, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver___unserialize, 0, 1, IS_NEVER, 0)
+	ZEND_ARG_TYPE_INFO(0, data, IS_ARRAY, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_Kinetis_EventLoop_Internal_DriverSuspension_resume arginfo_class_Kinetis_EventLoop_Suspension_resume
+
+#define arginfo_class_Kinetis_EventLoop_Internal_DriverSuspension_suspend arginfo_class_Kinetis_EventLoop_Driver_getHandle
+
+#define arginfo_class_Kinetis_EventLoop_Internal_DriverSuspension_throw arginfo_class_Kinetis_EventLoop_Suspension_throw
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Kinetis_EventLoop_Internal_DriverSuspension_resumeFiber, 0, 2, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, fiber, Fiber, 0)
+	ZEND_ARG_TYPE_INFO(0, value, IS_MIXED, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Kinetis_EventLoop_Internal_DriverSuspension_throwIntoFiber, 0, 2, IS_VOID, 0)
+	ZEND_ARG_OBJ_INFO(0, fiber, Fiber, 0)
+	ZEND_ARG_OBJ_INFO(0, throwable, Throwable, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_Kinetis_EventLoop_Internal_CallbackFiber_run arginfo_class_Kinetis_EventLoop_run
+
+#define arginfo_class_Kinetis_EventLoop_Internal_CallbackFiber_runErrorHandler arginfo_class_Kinetis_EventLoop_run
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Kinetis_EventLoop_Internal_CallbackFiber_invokeWrapped, 0, 0, IS_MIXED, 0)
+	ZEND_ARG_VARIADIC_TYPE_INFO(0, args, IS_MIXED, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Kinetis_EventLoop_Internal_CallbackFiber_handleStreamSelectError, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, errno, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, message, IS_STRING, 0)
+	ZEND_ARG_VARIADIC_TYPE_INFO(0, args, IS_MIXED, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_Kinetis_EventLoop_Internal_CallbackFiber_mainFiber arginfo_class_Kinetis_EventLoop_run
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Kinetis_EventLoop_Internal_CallbackFiber_throwSignalRegistrationError, 0, 2, _IS_BOOL, 0)
+	ZEND_ARG_TYPE_INFO(0, errno, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, errstr, IS_STRING, 0)
+	ZEND_ARG_VARIADIC_TYPE_INFO(0, args, IS_MIXED, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Kinetis_EventLoop_Internal_CallbackFiber_ignoreError, 0, 0, _IS_BOOL, 0)
+	ZEND_ARG_VARIADIC_TYPE_INFO(0, args, IS_MIXED, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_Kinetis_EventLoop_Driver_NativeDriver_isSupported arginfo_class_Kinetis_EventLoop_Driver_isRunning
+
+#define arginfo_class_Kinetis_EventLoop_Driver_NativeDriver___construct arginfo_class_Kinetis_EventLoop___construct
+
+#define arginfo_class_Kinetis_EventLoop_Driver_NativeDriver_getBackend arginfo_class_Kinetis_EventLoop_InvalidCallbackError_getCallbackId
+
+#define arginfo_class_Kinetis_EventLoop_Driver_NativeDriver_getHandle arginfo_class_Kinetis_EventLoop_Driver_getHandle
+
+#define arginfo_class_Kinetis_EventLoop_Driver_StreamSelectDriver___construct arginfo_class_Kinetis_EventLoop___construct
+
+#define arginfo_class_Kinetis_EventLoop_Driver_StreamSelectDriver_onSignal arginfo_class_Kinetis_EventLoop_onSignal
+
+#define arginfo_class_Kinetis_EventLoop_Driver_StreamSelectDriver_getHandle arginfo_class_Kinetis_EventLoop_Driver_getHandle
+
+#define arginfo_class_Kinetis_EventLoop_Driver_StreamSelectDriver___destruct arginfo_class_Kinetis_EventLoop___construct
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Kinetis_EventLoop_Driver_StreamSelectDriver_handleSignal, 0, 1, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, signal, IS_LONG, 0)
+	ZEND_ARG_VARIADIC_TYPE_INFO(0, args, IS_MIXED, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_Kinetis_EventLoop_Driver_EvDriver_isSupported arginfo_class_Kinetis_EventLoop_Driver_isRunning
+
+#define arginfo_class_Kinetis_EventLoop_Driver_EvDriver___construct arginfo_class_Kinetis_EventLoop___construct
+
+#define arginfo_class_Kinetis_EventLoop_Driver_EvDriver_getHandle arginfo_class_Kinetis_EventLoop_Driver_getHandle
+
+#define arginfo_class_Kinetis_EventLoop_Driver_EventDriver_isSupported arginfo_class_Kinetis_EventLoop_Driver_isRunning
+
+#define arginfo_class_Kinetis_EventLoop_Driver_EventDriver___construct arginfo_class_Kinetis_EventLoop___construct
+
+#define arginfo_class_Kinetis_EventLoop_Driver_EventDriver_getHandle arginfo_class_Kinetis_EventLoop_Driver_getHandle
+
+#define arginfo_class_Kinetis_EventLoop_Driver_UvDriver_isSupported arginfo_class_Kinetis_EventLoop_Driver_isRunning
+
+#define arginfo_class_Kinetis_EventLoop_Driver_UvDriver___construct arginfo_class_Kinetis_EventLoop___construct
+
+#define arginfo_class_Kinetis_EventLoop_Driver_UvDriver_getHandle arginfo_class_Kinetis_EventLoop_Driver_getHandle
+
+#define arginfo_class_Kinetis_EventLoop_Driver_IoPollDriver_isSupported arginfo_class_Kinetis_EventLoop_Driver_isRunning
+
+#define arginfo_class_Kinetis_EventLoop_Driver_IoPollDriver___construct arginfo_class_Kinetis_EventLoop___construct
+
+#define arginfo_class_Kinetis_EventLoop_Driver_IoPollDriver_getHandle arginfo_class_Kinetis_EventLoop_Driver_getHandle
+
+ZEND_BEGIN_ARG_INFO_EX(arginfo_class_Kinetis_EventLoop_Driver_TracingDriver___construct, 0, 0, 1)
+	ZEND_ARG_OBJ_INFO(0, driver, Kinetis\\EventLoop\\Driver, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_run arginfo_class_Kinetis_EventLoop_run
+
+#define arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_stop arginfo_class_Kinetis_EventLoop_run
+
+#define arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_getSuspension arginfo_class_Kinetis_EventLoop_getSuspension
+
+#define arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_isRunning arginfo_class_Kinetis_EventLoop_Driver_isRunning
+
+#define arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_defer arginfo_class_Kinetis_EventLoop_defer
+
+#define arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_delay arginfo_class_Kinetis_EventLoop_delay
+
+#define arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_repeat arginfo_class_Kinetis_EventLoop_repeat
+
+#define arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_onReadable arginfo_class_Kinetis_EventLoop_onReadable
+
+#define arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_onWritable arginfo_class_Kinetis_EventLoop_onReadable
+
+#define arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_onSignal arginfo_class_Kinetis_EventLoop_onSignal
+
+#define arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_enable arginfo_class_Kinetis_EventLoop_enable
+
+#define arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_cancel arginfo_class_Kinetis_EventLoop_cancel
+
+#define arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_disable arginfo_class_Kinetis_EventLoop_enable
+
+#define arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_reference arginfo_class_Kinetis_EventLoop_enable
+
+#define arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_unreference arginfo_class_Kinetis_EventLoop_enable
+
+#define arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_setErrorHandler arginfo_class_Kinetis_EventLoop_setErrorHandler
+
+#define arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_getErrorHandler arginfo_class_Kinetis_EventLoop_getErrorHandler
+
+#define arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_getHandle arginfo_class_Kinetis_EventLoop_Driver_getHandle
+
+#define arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_dump arginfo_class_Kinetis_EventLoop_InvalidCallbackError_getCallbackId
+
+#define arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_getIdentifiers arginfo_class_Kinetis_EventLoop_getIdentifiers
+
+#define arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_getType arginfo_class_Kinetis_EventLoop_getType
+
+#define arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_isEnabled arginfo_class_Kinetis_EventLoop_isEnabled
+
+#define arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_isReferenced arginfo_class_Kinetis_EventLoop_isEnabled
+
+#define arginfo_class_Kinetis_EventLoop_Driver_TracingDriver___debugInfo arginfo_class_Kinetis_EventLoop_getIdentifiers
+
+#define arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_queue arginfo_class_Kinetis_EventLoop_queue
+
+ZEND_METHOD(Kinetis_EventLoop, setDriver);
+ZEND_METHOD(Kinetis_EventLoop, queue);
+ZEND_METHOD(Kinetis_EventLoop, defer);
+ZEND_METHOD(Kinetis_EventLoop, delay);
+ZEND_METHOD(Kinetis_EventLoop, repeat);
+ZEND_METHOD(Kinetis_EventLoop, onReadable);
+ZEND_METHOD(Kinetis_EventLoop, onWritable);
+ZEND_METHOD(Kinetis_EventLoop, onSignal);
+ZEND_METHOD(Kinetis_EventLoop, enable);
+ZEND_METHOD(Kinetis_EventLoop, disable);
+ZEND_METHOD(Kinetis_EventLoop, cancel);
+ZEND_METHOD(Kinetis_EventLoop, reference);
+ZEND_METHOD(Kinetis_EventLoop, unreference);
+ZEND_METHOD(Kinetis_EventLoop, setErrorHandler);
+ZEND_METHOD(Kinetis_EventLoop, getErrorHandler);
+ZEND_METHOD(Kinetis_EventLoop, getIdentifiers);
+ZEND_METHOD(Kinetis_EventLoop, getType);
+ZEND_METHOD(Kinetis_EventLoop, isEnabled);
+ZEND_METHOD(Kinetis_EventLoop, isReferenced);
+ZEND_METHOD(Kinetis_EventLoop, getDriver);
+ZEND_METHOD(Kinetis_EventLoop, getSuspension);
+ZEND_METHOD(Kinetis_EventLoop, run);
+ZEND_METHOD(Kinetis_EventLoop, __construct);
+ZEND_METHOD(Kinetis_EventLoop_InvalidCallbackError, nonNullReturn);
+ZEND_METHOD(Kinetis_EventLoop_InvalidCallbackError, invalidIdentifier);
+ZEND_METHOD(Kinetis_EventLoop_InvalidCallbackError, __construct);
+ZEND_METHOD(Kinetis_EventLoop_InvalidCallbackError, getCallbackId);
+ZEND_METHOD(Kinetis_EventLoop_InvalidCallbackError, addInfo);
+ZEND_METHOD(Kinetis_EventLoop_UncaughtThrowable, throwingCallback);
+ZEND_METHOD(Kinetis_EventLoop_UncaughtThrowable, throwingErrorHandler);
+ZEND_METHOD(Kinetis_EventLoop_UncaughtThrowable, __construct);
+ZEND_METHOD(Kinetis_EventLoop_FiberLocal, clear);
+ZEND_METHOD(Kinetis_EventLoop_FiberLocal, __construct);
+ZEND_METHOD(Kinetis_EventLoop_FiberLocal, set);
+ZEND_METHOD(Kinetis_EventLoop_FiberLocal, unset);
+ZEND_METHOD(Kinetis_EventLoop_FiberLocal, get);
+ZEND_METHOD(Kinetis_EventLoop_DriverFactory, create);
+ZEND_METHOD(Kinetis_EventLoop_Internal_AbstractDriver, __construct);
+ZEND_METHOD(Kinetis_EventLoop_Internal_AbstractDriver, run);
+ZEND_METHOD(Kinetis_EventLoop_Internal_AbstractDriver, stop);
+ZEND_METHOD(Kinetis_EventLoop_Internal_AbstractDriver, isRunning);
+ZEND_METHOD(Kinetis_EventLoop_Internal_AbstractDriver, queue);
+ZEND_METHOD(Kinetis_EventLoop_Internal_AbstractDriver, defer);
+ZEND_METHOD(Kinetis_EventLoop_Internal_AbstractDriver, delay);
+ZEND_METHOD(Kinetis_EventLoop_Internal_AbstractDriver, repeat);
+ZEND_METHOD(Kinetis_EventLoop_Internal_AbstractDriver, onReadable);
+ZEND_METHOD(Kinetis_EventLoop_Internal_AbstractDriver, onWritable);
+ZEND_METHOD(Kinetis_EventLoop_Internal_AbstractDriver, onSignal);
+ZEND_METHOD(Kinetis_EventLoop_Internal_AbstractDriver, enable);
+ZEND_METHOD(Kinetis_EventLoop_Internal_AbstractDriver, cancel);
+ZEND_METHOD(Kinetis_EventLoop_Internal_AbstractDriver, disable);
+ZEND_METHOD(Kinetis_EventLoop_Internal_AbstractDriver, reference);
+ZEND_METHOD(Kinetis_EventLoop_Internal_AbstractDriver, unreference);
+ZEND_METHOD(Kinetis_EventLoop_Internal_AbstractDriver, getSuspension);
+ZEND_METHOD(Kinetis_EventLoop_Internal_AbstractDriver, setErrorHandler);
+ZEND_METHOD(Kinetis_EventLoop_Internal_AbstractDriver, getErrorHandler);
+ZEND_METHOD(Kinetis_EventLoop_Internal_AbstractDriver, __debugInfo);
+ZEND_METHOD(Kinetis_EventLoop_Internal_AbstractDriver, getIdentifiers);
+ZEND_METHOD(Kinetis_EventLoop_Internal_AbstractDriver, getType);
+ZEND_METHOD(Kinetis_EventLoop_Internal_AbstractDriver, isEnabled);
+ZEND_METHOD(Kinetis_EventLoop_Internal_AbstractDriver, isReferenced);
+ZEND_METHOD(Kinetis_EventLoop_Internal_AbstractDriver, __serialize);
+ZEND_METHOD(Kinetis_EventLoop_Internal_AbstractDriver, __unserialize);
+ZEND_METHOD(Kinetis_EventLoop_Internal_DriverSuspension, resume);
+ZEND_METHOD(Kinetis_EventLoop_Internal_DriverSuspension, suspend);
+ZEND_METHOD(Kinetis_EventLoop_Internal_DriverSuspension, throw);
+ZEND_METHOD(Kinetis_EventLoop_Internal_DriverSuspension, resumeFiber);
+ZEND_METHOD(Kinetis_EventLoop_Internal_DriverSuspension, throwIntoFiber);
+ZEND_METHOD(Kinetis_EventLoop_Internal_CallbackFiber, run);
+ZEND_METHOD(Kinetis_EventLoop_Internal_CallbackFiber, runErrorHandler);
+ZEND_METHOD(Kinetis_EventLoop_Internal_CallbackFiber, invokeWrapped);
+ZEND_METHOD(Kinetis_EventLoop_Internal_CallbackFiber, handleStreamSelectError);
+ZEND_METHOD(Kinetis_EventLoop_Internal_CallbackFiber, mainFiber);
+ZEND_METHOD(Kinetis_EventLoop_Internal_CallbackFiber, throwSignalRegistrationError);
+ZEND_METHOD(Kinetis_EventLoop_Internal_CallbackFiber, ignoreError);
+ZEND_METHOD(Kinetis_EventLoop_Driver_NativeDriver, isSupported);
+ZEND_METHOD(Kinetis_EventLoop_Driver_NativeDriver, __construct);
+ZEND_METHOD(Kinetis_EventLoop_Driver_NativeDriver, getBackend);
+ZEND_METHOD(Kinetis_EventLoop_Driver_NativeDriver, getHandle);
+ZEND_METHOD(Kinetis_EventLoop_Driver_StreamSelectDriver, __construct);
+ZEND_METHOD(Kinetis_EventLoop_Driver_StreamSelectDriver, onSignal);
+ZEND_METHOD(Kinetis_EventLoop_Driver_StreamSelectDriver, getHandle);
+ZEND_METHOD(Kinetis_EventLoop_Driver_StreamSelectDriver, __destruct);
+ZEND_METHOD(Kinetis_EventLoop_Driver_StreamSelectDriver, handleSignal);
+ZEND_METHOD(Kinetis_EventLoop_Driver_EvDriver, isSupported);
+ZEND_METHOD(Kinetis_EventLoop_Driver_EvDriver, __construct);
+ZEND_METHOD(Kinetis_EventLoop_Driver_EventDriver, isSupported);
+ZEND_METHOD(Kinetis_EventLoop_Driver_EventDriver, __construct);
+ZEND_METHOD(Kinetis_EventLoop_Driver_UvDriver, isSupported);
+ZEND_METHOD(Kinetis_EventLoop_Driver_UvDriver, __construct);
+ZEND_METHOD(Kinetis_EventLoop_Driver_IoPollDriver, isSupported);
+ZEND_METHOD(Kinetis_EventLoop_Driver_IoPollDriver, __construct);
+ZEND_METHOD(Kinetis_EventLoop_Driver_TracingDriver, __construct);
+ZEND_METHOD(Kinetis_EventLoop_Driver_TracingDriver, run);
+ZEND_METHOD(Kinetis_EventLoop_Driver_TracingDriver, stop);
+ZEND_METHOD(Kinetis_EventLoop_Driver_TracingDriver, getSuspension);
+ZEND_METHOD(Kinetis_EventLoop_Driver_TracingDriver, isRunning);
+ZEND_METHOD(Kinetis_EventLoop_Driver_TracingDriver, defer);
+ZEND_METHOD(Kinetis_EventLoop_Driver_TracingDriver, delay);
+ZEND_METHOD(Kinetis_EventLoop_Driver_TracingDriver, repeat);
+ZEND_METHOD(Kinetis_EventLoop_Driver_TracingDriver, onReadable);
+ZEND_METHOD(Kinetis_EventLoop_Driver_TracingDriver, onWritable);
+ZEND_METHOD(Kinetis_EventLoop_Driver_TracingDriver, onSignal);
+ZEND_METHOD(Kinetis_EventLoop_Driver_TracingDriver, enable);
+ZEND_METHOD(Kinetis_EventLoop_Driver_TracingDriver, cancel);
+ZEND_METHOD(Kinetis_EventLoop_Driver_TracingDriver, disable);
+ZEND_METHOD(Kinetis_EventLoop_Driver_TracingDriver, reference);
+ZEND_METHOD(Kinetis_EventLoop_Driver_TracingDriver, unreference);
+ZEND_METHOD(Kinetis_EventLoop_Driver_TracingDriver, setErrorHandler);
+ZEND_METHOD(Kinetis_EventLoop_Driver_TracingDriver, getErrorHandler);
+ZEND_METHOD(Kinetis_EventLoop_Driver_TracingDriver, getHandle);
+ZEND_METHOD(Kinetis_EventLoop_Driver_TracingDriver, dump);
+ZEND_METHOD(Kinetis_EventLoop_Driver_TracingDriver, getIdentifiers);
+ZEND_METHOD(Kinetis_EventLoop_Driver_TracingDriver, getType);
+ZEND_METHOD(Kinetis_EventLoop_Driver_TracingDriver, isEnabled);
+ZEND_METHOD(Kinetis_EventLoop_Driver_TracingDriver, isReferenced);
+ZEND_METHOD(Kinetis_EventLoop_Driver_TracingDriver, __debugInfo);
+ZEND_METHOD(Kinetis_EventLoop_Driver_TracingDriver, queue);
+
+static const zend_function_entry class_Kinetis_EventLoop_methods[] = {
+	ZEND_ME(Kinetis_EventLoop, setDriver, arginfo_class_Kinetis_EventLoop_setDriver, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(Kinetis_EventLoop, queue, arginfo_class_Kinetis_EventLoop_queue, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(Kinetis_EventLoop, defer, arginfo_class_Kinetis_EventLoop_defer, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(Kinetis_EventLoop, delay, arginfo_class_Kinetis_EventLoop_delay, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(Kinetis_EventLoop, repeat, arginfo_class_Kinetis_EventLoop_repeat, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(Kinetis_EventLoop, onReadable, arginfo_class_Kinetis_EventLoop_onReadable, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(Kinetis_EventLoop, onWritable, arginfo_class_Kinetis_EventLoop_onWritable, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(Kinetis_EventLoop, onSignal, arginfo_class_Kinetis_EventLoop_onSignal, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(Kinetis_EventLoop, enable, arginfo_class_Kinetis_EventLoop_enable, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(Kinetis_EventLoop, disable, arginfo_class_Kinetis_EventLoop_disable, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(Kinetis_EventLoop, cancel, arginfo_class_Kinetis_EventLoop_cancel, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(Kinetis_EventLoop, reference, arginfo_class_Kinetis_EventLoop_reference, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(Kinetis_EventLoop, unreference, arginfo_class_Kinetis_EventLoop_unreference, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(Kinetis_EventLoop, setErrorHandler, arginfo_class_Kinetis_EventLoop_setErrorHandler, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(Kinetis_EventLoop, getErrorHandler, arginfo_class_Kinetis_EventLoop_getErrorHandler, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(Kinetis_EventLoop, getIdentifiers, arginfo_class_Kinetis_EventLoop_getIdentifiers, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(Kinetis_EventLoop, getType, arginfo_class_Kinetis_EventLoop_getType, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(Kinetis_EventLoop, isEnabled, arginfo_class_Kinetis_EventLoop_isEnabled, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(Kinetis_EventLoop, isReferenced, arginfo_class_Kinetis_EventLoop_isReferenced, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(Kinetis_EventLoop, getDriver, arginfo_class_Kinetis_EventLoop_getDriver, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(Kinetis_EventLoop, getSuspension, arginfo_class_Kinetis_EventLoop_getSuspension, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(Kinetis_EventLoop, run, arginfo_class_Kinetis_EventLoop_run, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(Kinetis_EventLoop, __construct, arginfo_class_Kinetis_EventLoop___construct, ZEND_ACC_PRIVATE)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_Kinetis_EventLoop_Driver_methods[] = {
+	ZEND_RAW_FENTRY("run", NULL, arginfo_class_Kinetis_EventLoop_Driver_run, ZEND_ACC_PUBLIC|ZEND_ACC_ABSTRACT, NULL, NULL)
+	ZEND_RAW_FENTRY("stop", NULL, arginfo_class_Kinetis_EventLoop_Driver_stop, ZEND_ACC_PUBLIC|ZEND_ACC_ABSTRACT, NULL, NULL)
+	ZEND_RAW_FENTRY("getSuspension", NULL, arginfo_class_Kinetis_EventLoop_Driver_getSuspension, ZEND_ACC_PUBLIC|ZEND_ACC_ABSTRACT, NULL, NULL)
+	ZEND_RAW_FENTRY("isRunning", NULL, arginfo_class_Kinetis_EventLoop_Driver_isRunning, ZEND_ACC_PUBLIC|ZEND_ACC_ABSTRACT, NULL, NULL)
+	ZEND_RAW_FENTRY("queue", NULL, arginfo_class_Kinetis_EventLoop_Driver_queue, ZEND_ACC_PUBLIC|ZEND_ACC_ABSTRACT, NULL, NULL)
+	ZEND_RAW_FENTRY("defer", NULL, arginfo_class_Kinetis_EventLoop_Driver_defer, ZEND_ACC_PUBLIC|ZEND_ACC_ABSTRACT, NULL, NULL)
+	ZEND_RAW_FENTRY("delay", NULL, arginfo_class_Kinetis_EventLoop_Driver_delay, ZEND_ACC_PUBLIC|ZEND_ACC_ABSTRACT, NULL, NULL)
+	ZEND_RAW_FENTRY("repeat", NULL, arginfo_class_Kinetis_EventLoop_Driver_repeat, ZEND_ACC_PUBLIC|ZEND_ACC_ABSTRACT, NULL, NULL)
+	ZEND_RAW_FENTRY("onReadable", NULL, arginfo_class_Kinetis_EventLoop_Driver_onReadable, ZEND_ACC_PUBLIC|ZEND_ACC_ABSTRACT, NULL, NULL)
+	ZEND_RAW_FENTRY("onWritable", NULL, arginfo_class_Kinetis_EventLoop_Driver_onWritable, ZEND_ACC_PUBLIC|ZEND_ACC_ABSTRACT, NULL, NULL)
+	ZEND_RAW_FENTRY("onSignal", NULL, arginfo_class_Kinetis_EventLoop_Driver_onSignal, ZEND_ACC_PUBLIC|ZEND_ACC_ABSTRACT, NULL, NULL)
+	ZEND_RAW_FENTRY("enable", NULL, arginfo_class_Kinetis_EventLoop_Driver_enable, ZEND_ACC_PUBLIC|ZEND_ACC_ABSTRACT, NULL, NULL)
+	ZEND_RAW_FENTRY("cancel", NULL, arginfo_class_Kinetis_EventLoop_Driver_cancel, ZEND_ACC_PUBLIC|ZEND_ACC_ABSTRACT, NULL, NULL)
+	ZEND_RAW_FENTRY("disable", NULL, arginfo_class_Kinetis_EventLoop_Driver_disable, ZEND_ACC_PUBLIC|ZEND_ACC_ABSTRACT, NULL, NULL)
+	ZEND_RAW_FENTRY("reference", NULL, arginfo_class_Kinetis_EventLoop_Driver_reference, ZEND_ACC_PUBLIC|ZEND_ACC_ABSTRACT, NULL, NULL)
+	ZEND_RAW_FENTRY("unreference", NULL, arginfo_class_Kinetis_EventLoop_Driver_unreference, ZEND_ACC_PUBLIC|ZEND_ACC_ABSTRACT, NULL, NULL)
+	ZEND_RAW_FENTRY("setErrorHandler", NULL, arginfo_class_Kinetis_EventLoop_Driver_setErrorHandler, ZEND_ACC_PUBLIC|ZEND_ACC_ABSTRACT, NULL, NULL)
+	ZEND_RAW_FENTRY("getErrorHandler", NULL, arginfo_class_Kinetis_EventLoop_Driver_getErrorHandler, ZEND_ACC_PUBLIC|ZEND_ACC_ABSTRACT, NULL, NULL)
+	ZEND_RAW_FENTRY("getHandle", NULL, arginfo_class_Kinetis_EventLoop_Driver_getHandle, ZEND_ACC_PUBLIC|ZEND_ACC_ABSTRACT, NULL, NULL)
+	ZEND_RAW_FENTRY("getIdentifiers", NULL, arginfo_class_Kinetis_EventLoop_Driver_getIdentifiers, ZEND_ACC_PUBLIC|ZEND_ACC_ABSTRACT, NULL, NULL)
+	ZEND_RAW_FENTRY("getType", NULL, arginfo_class_Kinetis_EventLoop_Driver_getType, ZEND_ACC_PUBLIC|ZEND_ACC_ABSTRACT, NULL, NULL)
+	ZEND_RAW_FENTRY("isEnabled", NULL, arginfo_class_Kinetis_EventLoop_Driver_isEnabled, ZEND_ACC_PUBLIC|ZEND_ACC_ABSTRACT, NULL, NULL)
+	ZEND_RAW_FENTRY("isReferenced", NULL, arginfo_class_Kinetis_EventLoop_Driver_isReferenced, ZEND_ACC_PUBLIC|ZEND_ACC_ABSTRACT, NULL, NULL)
+	ZEND_RAW_FENTRY("__debugInfo", NULL, arginfo_class_Kinetis_EventLoop_Driver___debugInfo, ZEND_ACC_PUBLIC|ZEND_ACC_ABSTRACT, NULL, NULL)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_Kinetis_EventLoop_Suspension_methods[] = {
+	ZEND_RAW_FENTRY("resume", NULL, arginfo_class_Kinetis_EventLoop_Suspension_resume, ZEND_ACC_PUBLIC|ZEND_ACC_ABSTRACT, NULL, NULL)
+	ZEND_RAW_FENTRY("suspend", NULL, arginfo_class_Kinetis_EventLoop_Suspension_suspend, ZEND_ACC_PUBLIC|ZEND_ACC_ABSTRACT, NULL, NULL)
+	ZEND_RAW_FENTRY("throw", NULL, arginfo_class_Kinetis_EventLoop_Suspension_throw, ZEND_ACC_PUBLIC|ZEND_ACC_ABSTRACT, NULL, NULL)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_Kinetis_EventLoop_InvalidCallbackError_methods[] = {
+	ZEND_ME(Kinetis_EventLoop_InvalidCallbackError, nonNullReturn, arginfo_class_Kinetis_EventLoop_InvalidCallbackError_nonNullReturn, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(Kinetis_EventLoop_InvalidCallbackError, invalidIdentifier, arginfo_class_Kinetis_EventLoop_InvalidCallbackError_invalidIdentifier, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(Kinetis_EventLoop_InvalidCallbackError, __construct, arginfo_class_Kinetis_EventLoop_InvalidCallbackError___construct, ZEND_ACC_PRIVATE)
+	ZEND_ME(Kinetis_EventLoop_InvalidCallbackError, getCallbackId, arginfo_class_Kinetis_EventLoop_InvalidCallbackError_getCallbackId, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_InvalidCallbackError, addInfo, arginfo_class_Kinetis_EventLoop_InvalidCallbackError_addInfo, ZEND_ACC_PUBLIC)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_Kinetis_EventLoop_UncaughtThrowable_methods[] = {
+	ZEND_ME(Kinetis_EventLoop_UncaughtThrowable, throwingCallback, arginfo_class_Kinetis_EventLoop_UncaughtThrowable_throwingCallback, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(Kinetis_EventLoop_UncaughtThrowable, throwingErrorHandler, arginfo_class_Kinetis_EventLoop_UncaughtThrowable_throwingErrorHandler, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(Kinetis_EventLoop_UncaughtThrowable, __construct, arginfo_class_Kinetis_EventLoop_UncaughtThrowable___construct, ZEND_ACC_PRIVATE)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_Kinetis_EventLoop_FiberLocal_methods[] = {
+	ZEND_ME(Kinetis_EventLoop_FiberLocal, clear, arginfo_class_Kinetis_EventLoop_FiberLocal_clear, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(Kinetis_EventLoop_FiberLocal, __construct, arginfo_class_Kinetis_EventLoop_FiberLocal___construct, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_FiberLocal, set, arginfo_class_Kinetis_EventLoop_FiberLocal_set, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_FiberLocal, unset, arginfo_class_Kinetis_EventLoop_FiberLocal_unset, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_FiberLocal, get, arginfo_class_Kinetis_EventLoop_FiberLocal_get, ZEND_ACC_PUBLIC)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_Kinetis_EventLoop_DriverFactory_methods[] = {
+	ZEND_ME(Kinetis_EventLoop_DriverFactory, create, arginfo_class_Kinetis_EventLoop_DriverFactory_create, ZEND_ACC_PUBLIC)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_Kinetis_EventLoop_Internal_AbstractDriver_methods[] = {
+	ZEND_ME(Kinetis_EventLoop_Internal_AbstractDriver, __construct, arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver___construct, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Internal_AbstractDriver, run, arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_run, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Internal_AbstractDriver, stop, arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_stop, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Internal_AbstractDriver, isRunning, arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_isRunning, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Internal_AbstractDriver, queue, arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_queue, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Internal_AbstractDriver, defer, arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_defer, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Internal_AbstractDriver, delay, arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_delay, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Internal_AbstractDriver, repeat, arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_repeat, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Internal_AbstractDriver, onReadable, arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_onReadable, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Internal_AbstractDriver, onWritable, arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_onWritable, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Internal_AbstractDriver, onSignal, arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_onSignal, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Internal_AbstractDriver, enable, arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_enable, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Internal_AbstractDriver, cancel, arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_cancel, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Internal_AbstractDriver, disable, arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_disable, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Internal_AbstractDriver, reference, arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_reference, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Internal_AbstractDriver, unreference, arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_unreference, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Internal_AbstractDriver, getSuspension, arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_getSuspension, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Internal_AbstractDriver, setErrorHandler, arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_setErrorHandler, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Internal_AbstractDriver, getErrorHandler, arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_getErrorHandler, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Internal_AbstractDriver, __debugInfo, arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver___debugInfo, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Internal_AbstractDriver, getIdentifiers, arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_getIdentifiers, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Internal_AbstractDriver, getType, arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_getType, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Internal_AbstractDriver, isEnabled, arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_isEnabled, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Internal_AbstractDriver, isReferenced, arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver_isReferenced, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Internal_AbstractDriver, __serialize, arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver___serialize, ZEND_ACC_PUBLIC|ZEND_ACC_FINAL)
+	ZEND_ME(Kinetis_EventLoop_Internal_AbstractDriver, __unserialize, arginfo_class_Kinetis_EventLoop_Internal_AbstractDriver___unserialize, ZEND_ACC_PUBLIC|ZEND_ACC_FINAL)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_Kinetis_EventLoop_Internal_DriverSuspension_methods[] = {
+	ZEND_ME(Kinetis_EventLoop_Internal_DriverSuspension, resume, arginfo_class_Kinetis_EventLoop_Internal_DriverSuspension_resume, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Internal_DriverSuspension, suspend, arginfo_class_Kinetis_EventLoop_Internal_DriverSuspension_suspend, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Internal_DriverSuspension, throw, arginfo_class_Kinetis_EventLoop_Internal_DriverSuspension_throw, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Internal_DriverSuspension, resumeFiber, arginfo_class_Kinetis_EventLoop_Internal_DriverSuspension_resumeFiber, ZEND_ACC_PRIVATE|ZEND_ACC_STATIC)
+	ZEND_ME(Kinetis_EventLoop_Internal_DriverSuspension, throwIntoFiber, arginfo_class_Kinetis_EventLoop_Internal_DriverSuspension_throwIntoFiber, ZEND_ACC_PRIVATE|ZEND_ACC_STATIC)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_Kinetis_EventLoop_Internal_CallbackFiber_methods[] = {
+	ZEND_ME(Kinetis_EventLoop_Internal_CallbackFiber, run, arginfo_class_Kinetis_EventLoop_Internal_CallbackFiber_run, ZEND_ACC_PRIVATE)
+	ZEND_ME(Kinetis_EventLoop_Internal_CallbackFiber, runErrorHandler, arginfo_class_Kinetis_EventLoop_Internal_CallbackFiber_runErrorHandler, ZEND_ACC_PRIVATE)
+	ZEND_ME(Kinetis_EventLoop_Internal_CallbackFiber, invokeWrapped, arginfo_class_Kinetis_EventLoop_Internal_CallbackFiber_invokeWrapped, ZEND_ACC_PRIVATE)
+	ZEND_ME(Kinetis_EventLoop_Internal_CallbackFiber, handleStreamSelectError, arginfo_class_Kinetis_EventLoop_Internal_CallbackFiber_handleStreamSelectError, ZEND_ACC_PRIVATE)
+	ZEND_ME(Kinetis_EventLoop_Internal_CallbackFiber, mainFiber, arginfo_class_Kinetis_EventLoop_Internal_CallbackFiber_mainFiber, ZEND_ACC_PRIVATE|ZEND_ACC_STATIC)
+	ZEND_ME(Kinetis_EventLoop_Internal_CallbackFiber, throwSignalRegistrationError, arginfo_class_Kinetis_EventLoop_Internal_CallbackFiber_throwSignalRegistrationError, ZEND_ACC_PRIVATE|ZEND_ACC_STATIC)
+	ZEND_ME(Kinetis_EventLoop_Internal_CallbackFiber, ignoreError, arginfo_class_Kinetis_EventLoop_Internal_CallbackFiber_ignoreError, ZEND_ACC_PRIVATE|ZEND_ACC_STATIC)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_Kinetis_EventLoop_Driver_NativeDriver_methods[] = {
+	ZEND_ME(Kinetis_EventLoop_Driver_NativeDriver, isSupported, arginfo_class_Kinetis_EventLoop_Driver_NativeDriver_isSupported, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(Kinetis_EventLoop_Driver_NativeDriver, __construct, arginfo_class_Kinetis_EventLoop_Driver_NativeDriver___construct, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Driver_NativeDriver, getBackend, arginfo_class_Kinetis_EventLoop_Driver_NativeDriver_getBackend, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Driver_NativeDriver, getHandle, arginfo_class_Kinetis_EventLoop_Driver_NativeDriver_getHandle, ZEND_ACC_PUBLIC)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_Kinetis_EventLoop_Driver_StreamSelectDriver_methods[] = {
+	ZEND_ME(Kinetis_EventLoop_Driver_StreamSelectDriver, __construct, arginfo_class_Kinetis_EventLoop_Driver_StreamSelectDriver___construct, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Driver_StreamSelectDriver, onSignal, arginfo_class_Kinetis_EventLoop_Driver_StreamSelectDriver_onSignal, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Driver_StreamSelectDriver, getHandle, arginfo_class_Kinetis_EventLoop_Driver_StreamSelectDriver_getHandle, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Driver_StreamSelectDriver, __destruct, arginfo_class_Kinetis_EventLoop_Driver_StreamSelectDriver___destruct, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Driver_StreamSelectDriver, handleSignal, arginfo_class_Kinetis_EventLoop_Driver_StreamSelectDriver_handleSignal, ZEND_ACC_PRIVATE)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_Kinetis_EventLoop_Driver_EvDriver_methods[] = {
+	ZEND_ME(Kinetis_EventLoop_Driver_EvDriver, isSupported, arginfo_class_Kinetis_EventLoop_Driver_EvDriver_isSupported, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(Kinetis_EventLoop_Driver_EvDriver, __construct, arginfo_class_Kinetis_EventLoop_Driver_EvDriver___construct, ZEND_ACC_PUBLIC)
+	ZEND_RAW_FENTRY("getHandle", zim_Kinetis_EventLoop_Driver_NativeDriver_getHandle, arginfo_class_Kinetis_EventLoop_Driver_EvDriver_getHandle, ZEND_ACC_PUBLIC, NULL, NULL)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_Kinetis_EventLoop_Driver_EventDriver_methods[] = {
+	ZEND_ME(Kinetis_EventLoop_Driver_EventDriver, isSupported, arginfo_class_Kinetis_EventLoop_Driver_EventDriver_isSupported, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(Kinetis_EventLoop_Driver_EventDriver, __construct, arginfo_class_Kinetis_EventLoop_Driver_EventDriver___construct, ZEND_ACC_PUBLIC)
+	ZEND_RAW_FENTRY("getHandle", zim_Kinetis_EventLoop_Driver_NativeDriver_getHandle, arginfo_class_Kinetis_EventLoop_Driver_EventDriver_getHandle, ZEND_ACC_PUBLIC, NULL, NULL)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_Kinetis_EventLoop_Driver_UvDriver_methods[] = {
+	ZEND_ME(Kinetis_EventLoop_Driver_UvDriver, isSupported, arginfo_class_Kinetis_EventLoop_Driver_UvDriver_isSupported, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(Kinetis_EventLoop_Driver_UvDriver, __construct, arginfo_class_Kinetis_EventLoop_Driver_UvDriver___construct, ZEND_ACC_PUBLIC)
+	ZEND_RAW_FENTRY("getHandle", zim_Kinetis_EventLoop_Driver_NativeDriver_getHandle, arginfo_class_Kinetis_EventLoop_Driver_UvDriver_getHandle, ZEND_ACC_PUBLIC, NULL, NULL)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_Kinetis_EventLoop_Driver_IoPollDriver_methods[] = {
+	ZEND_ME(Kinetis_EventLoop_Driver_IoPollDriver, isSupported, arginfo_class_Kinetis_EventLoop_Driver_IoPollDriver_isSupported, ZEND_ACC_PUBLIC|ZEND_ACC_STATIC)
+	ZEND_ME(Kinetis_EventLoop_Driver_IoPollDriver, __construct, arginfo_class_Kinetis_EventLoop_Driver_IoPollDriver___construct, ZEND_ACC_PUBLIC)
+	ZEND_RAW_FENTRY("getHandle", zim_Kinetis_EventLoop_Driver_NativeDriver_getHandle, arginfo_class_Kinetis_EventLoop_Driver_IoPollDriver_getHandle, ZEND_ACC_PUBLIC, NULL, NULL)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_Kinetis_EventLoop_Driver_TracingDriver_methods[] = {
+	ZEND_ME(Kinetis_EventLoop_Driver_TracingDriver, __construct, arginfo_class_Kinetis_EventLoop_Driver_TracingDriver___construct, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Driver_TracingDriver, run, arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_run, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Driver_TracingDriver, stop, arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_stop, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Driver_TracingDriver, getSuspension, arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_getSuspension, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Driver_TracingDriver, isRunning, arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_isRunning, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Driver_TracingDriver, defer, arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_defer, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Driver_TracingDriver, delay, arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_delay, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Driver_TracingDriver, repeat, arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_repeat, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Driver_TracingDriver, onReadable, arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_onReadable, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Driver_TracingDriver, onWritable, arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_onWritable, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Driver_TracingDriver, onSignal, arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_onSignal, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Driver_TracingDriver, enable, arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_enable, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Driver_TracingDriver, cancel, arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_cancel, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Driver_TracingDriver, disable, arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_disable, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Driver_TracingDriver, reference, arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_reference, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Driver_TracingDriver, unreference, arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_unreference, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Driver_TracingDriver, setErrorHandler, arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_setErrorHandler, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Driver_TracingDriver, getErrorHandler, arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_getErrorHandler, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Driver_TracingDriver, getHandle, arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_getHandle, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Driver_TracingDriver, dump, arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_dump, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Driver_TracingDriver, getIdentifiers, arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_getIdentifiers, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Driver_TracingDriver, getType, arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_getType, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Driver_TracingDriver, isEnabled, arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_isEnabled, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Driver_TracingDriver, isReferenced, arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_isReferenced, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Driver_TracingDriver, __debugInfo, arginfo_class_Kinetis_EventLoop_Driver_TracingDriver___debugInfo, ZEND_ACC_PUBLIC)
+	ZEND_ME(Kinetis_EventLoop_Driver_TracingDriver, queue, arginfo_class_Kinetis_EventLoop_Driver_TracingDriver_queue, ZEND_ACC_PUBLIC)
+	ZEND_FE_END
+};
+
+static zend_class_entry *register_class_Kinetis_EventLoop(void)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_NS_CLASS_ENTRY(ce, "Kinetis", "EventLoop", class_Kinetis_EventLoop_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_FINAL);
+
+	zval property_driver_default_value;
+	ZVAL_UNDEF(&property_driver_default_value);
+	zend_string *property_driver_name = zend_string_init("driver", sizeof("driver") - 1, 1);
+	zend_string *property_driver_class_Kinetis_EventLoop_Driver = zend_string_init("Kinetis\\EventLoop\\Driver", sizeof("Kinetis\\EventLoop\\Driver")-1, 1);
+	zend_declare_typed_property(class_entry, property_driver_name, &property_driver_default_value, ZEND_ACC_PRIVATE|ZEND_ACC_STATIC, NULL, (zend_type) ZEND_TYPE_INIT_CLASS(property_driver_class_Kinetis_EventLoop_Driver, 0, 0));
+	zend_string_release(property_driver_name);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_Kinetis_EventLoop_CallbackType(void)
+{
+	zend_class_entry *class_entry = zend_register_internal_enum("Kinetis\\EventLoop\\CallbackType", IS_UNDEF, NULL);
+
+	zend_enum_add_case_cstr(class_entry, "Defer", NULL);
+
+	zend_enum_add_case_cstr(class_entry, "Delay", NULL);
+
+	zend_enum_add_case_cstr(class_entry, "Repeat", NULL);
+
+	zend_enum_add_case_cstr(class_entry, "Readable", NULL);
+
+	zend_enum_add_case_cstr(class_entry, "Writable", NULL);
+
+	zend_enum_add_case_cstr(class_entry, "Signal", NULL);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_Kinetis_EventLoop_Driver(void)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_NS_CLASS_ENTRY(ce, "Kinetis\\EventLoop", "Driver", class_Kinetis_EventLoop_Driver_methods);
+	class_entry = zend_register_internal_interface(&ce);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_Kinetis_EventLoop_Suspension(void)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_NS_CLASS_ENTRY(ce, "Kinetis\\EventLoop", "Suspension", class_Kinetis_EventLoop_Suspension_methods);
+	class_entry = zend_register_internal_interface(&ce);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_Kinetis_EventLoop_InvalidCallbackError(zend_class_entry *class_entry_Error)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_NS_CLASS_ENTRY(ce, "Kinetis\\EventLoop", "InvalidCallbackError", class_Kinetis_EventLoop_InvalidCallbackError_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_Error, ZEND_ACC_FINAL);
+
+	zval const_E_NONNULL_RETURN_value;
+	ZVAL_LONG(&const_E_NONNULL_RETURN_value, 1);
+	zend_string *const_E_NONNULL_RETURN_name = zend_string_init_interned("E_NONNULL_RETURN", sizeof("E_NONNULL_RETURN") - 1, 1);
+	zend_declare_class_constant_ex(class_entry, const_E_NONNULL_RETURN_name, &const_E_NONNULL_RETURN_value, ZEND_ACC_PUBLIC, NULL);
+	zend_string_release(const_E_NONNULL_RETURN_name);
+
+	zval const_E_INVALID_IDENTIFIER_value;
+	ZVAL_LONG(&const_E_INVALID_IDENTIFIER_value, 2);
+	zend_string *const_E_INVALID_IDENTIFIER_name = zend_string_init_interned("E_INVALID_IDENTIFIER", sizeof("E_INVALID_IDENTIFIER") - 1, 1);
+	zend_declare_class_constant_ex(class_entry, const_E_INVALID_IDENTIFIER_name, &const_E_INVALID_IDENTIFIER_value, ZEND_ACC_PUBLIC, NULL);
+	zend_string_release(const_E_INVALID_IDENTIFIER_name);
+
+	zval property_rawMessage_default_value;
+	ZVAL_UNDEF(&property_rawMessage_default_value);
+	zend_string *property_rawMessage_name = zend_string_init("rawMessage", sizeof("rawMessage") - 1, 1);
+	zend_declare_typed_property(class_entry, property_rawMessage_name, &property_rawMessage_default_value, ZEND_ACC_PRIVATE|ZEND_ACC_READONLY, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_STRING));
+	zend_string_release(property_rawMessage_name);
+
+	zval property_callbackId_default_value;
+	ZVAL_UNDEF(&property_callbackId_default_value);
+	zend_string *property_callbackId_name = zend_string_init("callbackId", sizeof("callbackId") - 1, 1);
+	zend_declare_typed_property(class_entry, property_callbackId_name, &property_callbackId_default_value, ZEND_ACC_PRIVATE|ZEND_ACC_READONLY, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_STRING));
+	zend_string_release(property_callbackId_name);
+
+	zval property_info_default_value;
+	ZVAL_EMPTY_ARRAY(&property_info_default_value);
+	zend_string *property_info_name = zend_string_init("info", sizeof("info") - 1, 1);
+	zend_declare_typed_property(class_entry, property_info_name, &property_info_default_value, ZEND_ACC_PRIVATE, NULL, (zend_type) ZEND_TYPE_INIT_MASK(MAY_BE_ARRAY));
+	zend_string_release(property_info_name);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_Kinetis_EventLoop_UncaughtThrowable(zend_class_entry *class_entry_Error)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_NS_CLASS_ENTRY(ce, "Kinetis\\EventLoop", "UncaughtThrowable", class_Kinetis_EventLoop_UncaughtThrowable_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_Error, ZEND_ACC_FINAL);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_Kinetis_EventLoop_UnsupportedFeatureException(zend_class_entry *class_entry_Exception)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_NS_CLASS_ENTRY(ce, "Kinetis\\EventLoop", "UnsupportedFeatureException", NULL);
+	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_Exception, ZEND_ACC_FINAL);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_Kinetis_EventLoop_FiberLocal(void)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_NS_CLASS_ENTRY(ce, "Kinetis\\EventLoop", "FiberLocal", class_Kinetis_EventLoop_FiberLocal_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_FINAL);
+
+	zval property_mainFiber_default_value;
+	ZVAL_NULL(&property_mainFiber_default_value);
+	zend_string *property_mainFiber_name = zend_string_init("mainFiber", sizeof("mainFiber") - 1, 1);
+	zend_string *property_mainFiber_class_Fiber = zend_string_init("Fiber", sizeof("Fiber")-1, 1);
+	zend_declare_typed_property(class_entry, property_mainFiber_name, &property_mainFiber_default_value, ZEND_ACC_PRIVATE|ZEND_ACC_STATIC, NULL, (zend_type) ZEND_TYPE_INIT_CLASS(property_mainFiber_class_Fiber, 0, MAY_BE_NULL));
+	zend_string_release(property_mainFiber_name);
+
+	zval property_localStorage_default_value;
+	ZVAL_NULL(&property_localStorage_default_value);
+	zend_string *property_localStorage_name = zend_string_init("localStorage", sizeof("localStorage") - 1, 1);
+	zend_string *property_localStorage_class_WeakMap = zend_string_init("WeakMap", sizeof("WeakMap")-1, 1);
+	zend_declare_typed_property(class_entry, property_localStorage_name, &property_localStorage_default_value, ZEND_ACC_PRIVATE|ZEND_ACC_STATIC, NULL, (zend_type) ZEND_TYPE_INIT_CLASS(property_localStorage_class_WeakMap, 0, MAY_BE_NULL));
+	zend_string_release(property_localStorage_name);
+
+	zval property_initializer_default_value;
+	ZVAL_UNDEF(&property_initializer_default_value);
+	zend_string *property_initializer_name = zend_string_init("initializer", sizeof("initializer") - 1, 1);
+	zend_string *property_initializer_class_Closure = zend_string_init("Closure", sizeof("Closure")-1, 1);
+	zend_declare_typed_property(class_entry, property_initializer_name, &property_initializer_default_value, ZEND_ACC_PRIVATE|ZEND_ACC_READONLY, NULL, (zend_type) ZEND_TYPE_INIT_CLASS(property_initializer_class_Closure, 0, 0));
+	zend_string_release(property_initializer_name);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_Kinetis_EventLoop_DriverFactory(void)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_NS_CLASS_ENTRY(ce, "Kinetis\\EventLoop", "DriverFactory", class_Kinetis_EventLoop_DriverFactory_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_FINAL);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_Kinetis_EventLoop_Internal_AbstractDriver(zend_class_entry *class_entry_Kinetis_EventLoop_Driver)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_NS_CLASS_ENTRY(ce, "Kinetis\\EventLoop\\Internal", "AbstractDriver", class_Kinetis_EventLoop_Internal_AbstractDriver_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_ABSTRACT);
+	zend_class_implements(class_entry, 1, class_entry_Kinetis_EventLoop_Driver);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_Kinetis_EventLoop_Internal_DriverSuspension(zend_class_entry *class_entry_Kinetis_EventLoop_Suspension)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_NS_CLASS_ENTRY(ce, "Kinetis\\EventLoop\\Internal", "DriverSuspension", class_Kinetis_EventLoop_Internal_DriverSuspension_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_FINAL|ZEND_ACC_NOT_SERIALIZABLE);
+	zend_class_implements(class_entry, 1, class_entry_Kinetis_EventLoop_Suspension);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_Kinetis_EventLoop_Internal_CallbackFiber(void)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_NS_CLASS_ENTRY(ce, "Kinetis\\EventLoop\\Internal", "CallbackFiber", class_Kinetis_EventLoop_Internal_CallbackFiber_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_FINAL|ZEND_ACC_NOT_SERIALIZABLE);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_Kinetis_EventLoop_Driver_NativeDriver(zend_class_entry *class_entry_Kinetis_EventLoop_Internal_AbstractDriver)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_NS_CLASS_ENTRY(ce, "Kinetis\\EventLoop\\Driver", "NativeDriver", class_Kinetis_EventLoop_Driver_NativeDriver_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_Kinetis_EventLoop_Internal_AbstractDriver, ZEND_ACC_FINAL);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_Kinetis_EventLoop_Driver_StreamSelectDriver(zend_class_entry *class_entry_Kinetis_EventLoop_Internal_AbstractDriver)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_NS_CLASS_ENTRY(ce, "Kinetis\\EventLoop\\Driver", "StreamSelectDriver", class_Kinetis_EventLoop_Driver_StreamSelectDriver_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_Kinetis_EventLoop_Internal_AbstractDriver, ZEND_ACC_FINAL);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_Kinetis_EventLoop_Driver_EvDriver(zend_class_entry *class_entry_Kinetis_EventLoop_Internal_AbstractDriver)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_NS_CLASS_ENTRY(ce, "Kinetis\\EventLoop\\Driver", "EvDriver", class_Kinetis_EventLoop_Driver_EvDriver_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_Kinetis_EventLoop_Internal_AbstractDriver, ZEND_ACC_FINAL);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_Kinetis_EventLoop_Driver_EventDriver(zend_class_entry *class_entry_Kinetis_EventLoop_Internal_AbstractDriver)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_NS_CLASS_ENTRY(ce, "Kinetis\\EventLoop\\Driver", "EventDriver", class_Kinetis_EventLoop_Driver_EventDriver_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_Kinetis_EventLoop_Internal_AbstractDriver, ZEND_ACC_FINAL);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_Kinetis_EventLoop_Driver_UvDriver(zend_class_entry *class_entry_Kinetis_EventLoop_Internal_AbstractDriver)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_NS_CLASS_ENTRY(ce, "Kinetis\\EventLoop\\Driver", "UvDriver", class_Kinetis_EventLoop_Driver_UvDriver_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_Kinetis_EventLoop_Internal_AbstractDriver, ZEND_ACC_FINAL);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_Kinetis_EventLoop_Driver_IoPollDriver(zend_class_entry *class_entry_Kinetis_EventLoop_Internal_AbstractDriver)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_NS_CLASS_ENTRY(ce, "Kinetis\\EventLoop\\Driver", "IoPollDriver", class_Kinetis_EventLoop_Driver_IoPollDriver_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, class_entry_Kinetis_EventLoop_Internal_AbstractDriver, ZEND_ACC_FINAL);
+
+	return class_entry;
+}
+
+static zend_class_entry *register_class_Kinetis_EventLoop_Driver_TracingDriver(zend_class_entry *class_entry_Kinetis_EventLoop_Driver)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_NS_CLASS_ENTRY(ce, "Kinetis\\EventLoop\\Driver", "TracingDriver", class_Kinetis_EventLoop_Driver_TracingDriver_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_FINAL);
+	zend_class_implements(class_entry, 1, class_entry_Kinetis_EventLoop_Driver);
+
+	return class_entry;
+}
