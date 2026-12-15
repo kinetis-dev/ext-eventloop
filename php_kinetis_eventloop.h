@@ -28,7 +28,7 @@
 #  error "ext-kinetis_eventloop requires PHP 8.4 or newer."
 # endif
 
-# define PHP_KINETIS_EVENTLOOP_VERSION "1.0.0-rc1"
+# define PHP_KINETIS_EVENTLOOP_VERSION "1.0.0"
 
 /* Version of revolt/event-loop whose public API this extension implements. */
 # define PHP_KINETIS_EVENTLOOP_API_VERSION "1.1.0"

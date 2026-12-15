@@ -70,7 +70,7 @@ docker run --rm kinetis-eventloop php -m
 
 Each `v*` release has pre-built binaries attached, for PHP 8.4, 8.5 and 8.6, NTS and ZTS, on:
 
-- Linux x86_64 and arm64, glibc (built on Debian bookworm; the PHP 8.5 NTS arm64 binary needs glibc 2.34 or newer) and musl (Alpine)
+- Linux x86_64 and arm64, glibc (built on Debian bookworm; every glibc binary needs glibc 2.34 or newer, e.g. Debian 12, Ubuntu 22.04, RHEL 9) and musl (Alpine)
 - macOS arm64
 
 PIE downloads the binary matching your PHP and skips the build: no `phpize` or compiler is needed. PIE builds from source instead when no binary matches (other platforms, debug PHP builds), when configure options are passed to `pie install`, and for `pie build`. The assets are named the way PIE looks for them, e.g. `php_kinetis_eventloop-v1.0.0_php8.5-x86_64-linux-glibc.zip` or `php_kinetis_eventloop-v1.0.0_php8.5-arm64-darwin-bsdlibc-zts.zip`. Each zip holds `kinetis_eventloop.so`, and `SHA256SUMS` lists their checksums. How CI builds, tests and publishes them is in [CI and releases](#ci-and-releases).

@@ -81,6 +81,10 @@ method and the full results.
 pie install kinetis/ext-eventloop
 ```
 
+PIE unpacks the pre-built binaries with PHP's zip extension or the
+`unzip` command. Images without either, such as the Debian-based
+official PHP images, need `apt-get install unzip` first.
+
 [Installation](docs/technical.md#installation) covers the requirements,
 the development branch, building from source and Docker.
 
